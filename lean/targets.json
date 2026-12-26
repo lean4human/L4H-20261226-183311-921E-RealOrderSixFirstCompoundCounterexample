@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261226-183311-921E-RealOrderSixFirstCompoundCounterexample",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "14b55d10c3e7d8406195cdbe9b81eb3cb819248a0287c799e40e702871fa47a0",
+      "source": {
+        "revision": "559ae09982fb5e81c649b76d02063a13759d57b1",
+        "path": "README.md",
+        "sha256": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599",
+        "authors": [
+          "Yair Lavi"
+        ],
+        "locator": "Section 5, p. 14, second Bapat–Sunder subquestion (first-compound eigenvalue)",
+        "prior_credit": "R. B. Bapat and V. S. Sunder posed the general inequality. Logan Chalmers, H. Jiang, and H. C. Jung supply nearby higher-order real results cited in the literature. Yair Lavi identifies the real order-six case."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does there exist a real positive semidefinite $A\\in\\mathbb R^{6\\times 6}$ with $\\lambda_{\\max}(C_1(A))>\\operatorname{per}(A)$?",
+          "title": "Real order-six Bapat–Sunder first-compound counterexample",
+          "value": "Determines the first-compound comparison at real order six."
+        },
+        "zh": {
+          "statement": "是否存在实六阶半正定矩阵 $A$，使 $\\lambda_{\\max}(C_1(A))>\\operatorname{per}(A)$？",
+          "title": "实六阶 Bapat–Sunder 第一积和式复合矩阵反例",
+          "value": "判定实六阶第一积和式复合矩阵的谱比较。"
+        }
+      }
+    }
+  }
 }
