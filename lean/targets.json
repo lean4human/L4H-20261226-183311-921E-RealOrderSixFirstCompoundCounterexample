@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "14b55d10c3e7d8406195cdbe9b81eb3cb819248a0287c799e40e702871fa47a0",
-      "source": {
-        "revision": "559ae09982fb5e81c649b76d02063a13759d57b1",
-        "path": "README.md",
-        "sha256": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599",
-        "authors": [
-          "Yair Lavi"
-        ],
-        "locator": "Section 5, p. 14, second Bapat–Sunder subquestion (first-compound eigenvalue)",
-        "prior_credit": "R. B. Bapat and V. S. Sunder posed the general inequality. Logan Chalmers, H. Jiang, and H. C. Jung supply nearby higher-order real results cited in the literature. Yair Lavi identifies the real order-six case."
-      },
       "reading": {
         "en": {
           "statement": "Does there exist a real positive semidefinite $A\\in\\mathbb R^{6\\times 6}$ with $\\lambda_{\\max}(C_1(A))>\\operatorname{per}(A)$?",
@@ -35,7 +23,43 @@
           "title": "实六阶 Bapat–Sunder 第一积和式复合矩阵反例",
           "value": "判定实六阶第一积和式复合矩阵的谱比较。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Deletion of row i and column j may use two distinct indices. The strict inequality excludes a zero test vector, with no rank assumption on A.",
+        "correspondence": {
+          "conclusion": "The largest eigenvalue is strictly greater than the permanent at some real positive semidefinite matrix of order six.",
+          "correspondence": "The first compound is real symmetric. The strict largest-eigenvalue excess is equivalent by the Rayleigh characterization to the displayed existential quadratic inequality.",
+          "definitions": "The compound multiplies each matrix entry by the permanent of its corresponding deleted row and column submatrix.",
+          "hypotheses": "$A$ is real symmetric and positive semidefinite. The $(i,j)$ entry is $A_{ij}\\operatorname{per}(A[\\widehat i,\\widehat j])$, deleting row $i$ and column $j$.",
+          "reviewer": "site-review-IIUn4HHfSvtvbhkSZDkWtexHvpsxFicAXh1FU8L6U0M",
+          "scope": "Section 5, p. 14, second Bapat–Sunder subquestion (first-compound eigenvalue)",
+          "source_statement": "Does there exist a real positive semidefinite $A\\in\\mathbb R^{6\\times 6}$ with $\\lambda_{\\max}(C_1(A))>\\operatorname{per}(A)$?"
+        },
+        "dependencies": "Section 4.1 and Corollary 8 supply the compound definition and the exclusion through order five.",
+        "domains": "One real six-by-six positive semidefinite matrix and one real six-vector.",
+        "evidence": {
+          "audit_sha256": "c7acc5f2556c946f69b14454ac1d8cda0aa75e864c18f29a1ed0e2a5c48f3fc1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "577470411a4fb7a7a062629dd1fdc39f0901d83c01d8dc2897bb5574eec193dc"
+        },
+        "nonvacuity": "The all-ones vector gives the permanent eigenvalue for any such matrix, so the target detects a genuine strict excess.",
+        "preparer": "site-publication-559ae09982fb5e81c649b76d02063a13759d57b1",
+        "reviewer": "site-review-IIUn4HHfSvtvbhkSZDkWtexHvpsxFicAXh1FU8L6U0M",
+        "source_sha256": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599",
+        "target_digest": "14b55d10c3e7d8406195cdbe9b81eb3cb819248a0287c799e40e702871fa47a0"
+      },
+      "source": {
+        "authors": [
+          "Yair Lavi"
+        ],
+        "locator": "Section 5, p. 14, second Bapat–Sunder subquestion (first-compound eigenvalue)",
+        "path": "README.md",
+        "prior_credit": "R. B. Bapat and V. S. Sunder posed the general inequality. Logan Chalmers, H. Jiang, and H. C. Jung supply nearby higher-order real results cited in the literature. Yair Lavi identifies the real order-six case.",
+        "revision": "559ae09982fb5e81c649b76d02063a13759d57b1",
+        "sha256": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599"
+      },
+      "state": "ready",
+      "target_digest": "14b55d10c3e7d8406195cdbe9b81eb3cb819248a0287c799e40e702871fa47a0"
     }
   }
 }
