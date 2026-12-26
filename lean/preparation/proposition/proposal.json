@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the corresponding interval for the Bapat–Sunder eigenvalue inequality is six to twenty-seven",
+      "id": "section-5-eigenvalue-order-six",
+      "lean_fragment": "(∑ i, ∑ j, x i * bapatSunderFirstCompound A i j * x j) >",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-559ae09982fb5e81c649b76d02063a13759d57b1",
+  "reading": {
+    "en": {
+      "contribution": "Determines the first-compound comparison at real order six.",
+      "credit": "R. B. Bapat and V. S. Sunder posed the general inequality. Logan Chalmers, H. Jiang, and H. C. Jung supply nearby higher-order real results cited in the literature. Yair Lavi identifies the real order-six case.",
+      "motivation": "The first-compound comparison controls the sign of the second-order change from small relative arrival-time delays.",
+      "statement": "Does there exist a real positive semidefinite $A\\in\\mathbb R^{6\\times 6}$ with $\\lambda_{\\max}(C_1(A))>\\operatorname{per}(A)$?",
+      "title": "Real order-six Bapat–Sunder first-compound counterexample"
+    },
+    "zh": {
+      "contribution": "判定实六阶第一积和式复合矩阵的谱比较。",
+      "credit": "开放问题来自 Yair Lavi。",
+      "motivation": "第一复合矩阵的比较控制小相对到达时延的二阶光学变化。",
+      "statement": "是否存在实六阶半正定矩阵 $A$，使 $\\lambda_{\\max}(C_1(A))>\\operatorname{per}(A)$？",
+      "title": "实六阶 Bapat–Sunder 第一积和式复合矩阵反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-183311-921E-RealOrderSixFirstCompoundCounterexample",
+  "review_scope": {
+    "boundary_cases": "Deletion of row i and column j may use two distinct indices. The strict inequality excludes a zero test vector, with no rank assumption on A.",
+    "correspondence": {
+      "conclusion": "The largest eigenvalue is strictly greater than the permanent at some real positive semidefinite matrix of order six.",
+      "correspondence": "The first compound is real symmetric. The strict largest-eigenvalue excess is equivalent by the Rayleigh characterization to the displayed existential quadratic inequality.",
+      "definitions": "The compound multiplies each matrix entry by the permanent of its corresponding deleted row and column submatrix.",
+      "hypotheses": "$A$ is real symmetric and positive semidefinite. The $(i,j)$ entry is $A_{ij}\\operatorname{per}(A[\\widehat i,\\widehat j])$, deleting row $i$ and column $j$.",
+      "reviewer": "site-review-IIUn4HHfSvtvbhkSZDkWtexHvpsxFicAXh1FU8L6U0M",
+      "scope": "Section 5, p. 14, second Bapat–Sunder subquestion (first-compound eigenvalue)",
+      "source_statement": "Does there exist a real positive semidefinite $A\\in\\mathbb R^{6\\times 6}$ with $\\lambda_{\\max}(C_1(A))>\\operatorname{per}(A)$?"
+    },
+    "dependencies": "Section 4.1 and Corollary 8 supply the compound definition and the exclusion through order five.",
+    "domains": "One real six-by-six positive semidefinite matrix and one real six-vector.",
+    "nonvacuity": "The all-ones vector gives the permanent eigenvalue for any such matrix, so the target detects a genuine strict excess.",
+    "preparer": "site-publication-559ae09982fb5e81c649b76d02063a13759d57b1",
+    "reviewer": "site-review-IIUn4HHfSvtvbhkSZDkWtexHvpsxFicAXh1FU8L6U0M",
+    "source_sha256": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599",
+    "target_digest": "14b55d10c3e7d8406195cdbe9b81eb3cb819248a0287c799e40e702871fa47a0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Lavi"
+    ],
+    "locator": "Section 5, p. 14, second Bapat–Sunder subquestion (first-compound eigenvalue)",
+    "path": "README.md",
+    "prior_credit": "R. B. Bapat and V. S. Sunder posed the general inequality. Logan Chalmers, H. Jiang, and H. C. Jung supply nearby higher-order real results cited in the literature. Yair Lavi identifies the real order-six case.",
+    "revision": "559ae09982fb5e81c649b76d02063a13759d57b1",
+    "sha256": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599"
+  },
+  "source_digest": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599",
+  "sources": {
+    "README.md": {
+      "sha256": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.PosDef\nimport Mathlib.LinearAlgebra.Matrix.Permanent\n\nopen scoped BigOperators\n\n/-- The first weighted permanental compound. -/\nnoncomputable def bapatSunderFirstCompound (A : Matrix (Fin 6) (Fin 6) ℝ) :\n    Matrix (Fin 6) (Fin 6) ℝ :=\n  Matrix.of fun i j => A i j * (A.submatrix i.succAbove j.succAbove).permanent\n\n/-- Lavi, Hexagon 2612.07578v2, §5, second Bapat–Sunder question. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (A : Matrix (Fin 6) (Fin 6) ℝ) (x : Fin 6 → ℝ),\n    A.PosSemidef ∧\n    (∑ i, ∑ j, x i * bapatSunderFirstCompound A i j * x j) >\n      A.permanent * ∑ i, (x i) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "14b55d10c3e7d8406195cdbe9b81eb3cb819248a0287c799e40e702871fa47a0"
+  },
+  "target_id": "proposition"
+}

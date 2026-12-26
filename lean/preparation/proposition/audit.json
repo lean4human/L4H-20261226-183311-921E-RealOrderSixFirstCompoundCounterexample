@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero vector gives equality only. The matrix need not be nonsingular. For the identity, every eigenvalue equals the permanent.",
+      "clause": "section-5-eigenvalue-order-six",
+      "conclusion": "For a symmetric compound, diagonalization identifies strict Rayleigh excess over the permanent exactly with the largest-eigenvalue condition stated in the source.",
+      "definitions": "For each entry the first compound multiplies the matrix entry by the permanent obtained by deleting its row and column. Transposition of those minors makes the real compound symmetric.",
+      "dependencies": "Section 4.1 defines the first compound and Corollary 8 excludes orders through five. Its order-six example with the third compound does not settle this first compound question.",
+      "hypotheses": "The matrix is real positive semidefinite. The vector ranges over the full real space, and strictness implies that the vector is nonzero.",
+      "nonvacuity": "Expanding the permanent along a row shows that the all-ones vector is always a permanent eigenvector. A strict excess would therefore be a distinct higher eigenvalue.",
+      "quantifiers": "The target asks for a real positive semidefinite matrix of order six and a real six-dimensional vector with strict quadratic excess.",
+      "scope_and_credit": "The second Bapat and Sunder conjecture concerns this first compound. The fixed higher-order real examples are independently distinguished from the selected order-six question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "577470411a4fb7a7a062629dd1fdc39f0901d83c01d8dc2897bb5574eec193dc",
+  "repository": "lean4human/L4H-20261226-183311-921E-RealOrderSixFirstCompoundCounterexample",
+  "reviewer_operation": "site-review-IIUn4HHfSvtvbhkSZDkWtexHvpsxFicAXh1FU8L6U0M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The target asks for a real positive semidefinite matrix of order six and a real six-dimensional vector with strict quadratic excess. The matrix is real positive semidefinite. The vector ranges over the full real space, and strictness implies that the vector is nonzero. For a symmetric compound, diagonalization identifies strict Rayleigh excess over the permanent exactly with the largest-eigenvalue condition stated in the source. Section 4.1 defines the first compound and Corollary 8 excludes orders through five. Its order-six example with the third compound does not settle this first compound question. The second Bapat and Sunder conjecture concerns this first compound. The fixed higher-order real examples are independently distinguished from the selected order-six question.",
+  "source_digest": "57c118d589e992fbf0e26748f7863938646634640b19e2ac1cc1f1f44757d599",
+  "target_id": "proposition"
+}
